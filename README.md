@@ -1,4 +1,4 @@
-# AXMATcheat for GoreBox (GB27)
+﻿# AXMATcheat for GoreBox (GB27)
 
 Internal mod + loader for GoreBox (Steam, GB27, Unity).
 
@@ -23,14 +23,20 @@ On start the loader requests `releases/latest`:
 | Tag  | Assets |
 |------|--------|
 | v5.0 | `axmod.dll`, `AXMATLoader.exe` |
+| v5.1 | `axmod.dll` |
+| v5.2 | `axmod.dll` |
+| v5.3 | `axmod.dll` |
 
-## Features (v5.0)
+## Features (v5.3)
 
 - Aim: silent aim, auto-fire, FOV / smooth / hit part / visibility check, rvanka
 - Movement: fly, noclip (passes walls, collides with players), speed / jump / gravity
-- Player: god mode + HP lock, anti-push, infinite stamina / condition, waypoint + teleport
+- Player: god mode + HP lock, **Anti-hit** (vitals restored every 2 ms without god flags), **Anti-ragdoll** (consciousness/dizziness + GDPR instant get-up delays), anti-push, infinite stamina / condition, waypoint + teleport
+- **Invisibility (local)**: hides your own body (root bone scale 0) while camera/aim/shots stay in place; **Ghost combo** = invis + noclip + silent aim + auto-fire
+- Bunnyhop, model scale
 - ESP: players / AI / ragdoll, names, roles, skeleton, boxes, HP bars, distance, tracers, FOV circle, font size
-- Chams: Solid / Glow / Flow / Wireframe / Bloom, per-category RGB, alpha, thickness, glow
+- Chams: flat solid whole-body silhouette (head to feet) through walls; ESP skeleton/joints are hidden while chams are on; Solid / Glow / Flow / Wireframe / Bloom, per-category RGB, alpha, thickness, glow
 - Items: held weapon info, item catalog / give
 - Server info: session, endpoint, map, players, ping, network scan
 - Diagnostics, config save, menu scale / themes
+
