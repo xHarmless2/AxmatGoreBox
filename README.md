@@ -31,8 +31,9 @@ On start the loader requests `releases/latest`:
 | v5.4.2 | `axmod.dll` |
 | v5.5 | `axmod.dll` |
 | v5.6 | `axmod.dll` |
+| v5.6.1 | `axmod.dll` |
 
-## Features (v5.6)
+## Features (v5.6.1)
 
 - Aim: real internal silent aim (hitscan hook, camera never moves), auto-fire, FOV / smooth / hit part / visibility check, rvanka
 - Hotkeys: bind any toggle/value to a key (Hotkeys tab), keybind list HUD overlay, binds saved in goremod.cfg
