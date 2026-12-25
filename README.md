@@ -38,15 +38,16 @@ On start the loader requests `releases/latest`:
 | v5.10 | `axmod.dll` |
 | v5.10.1 | `axmod.dll` |
 | v5.11 | `axmod.dll` |
+| v5.12 | `axmod.dll` |
 
-## Features (v5.11)
+## Features (v5.12)
 
 - Menu: AXMAT-branded port of the neverlose-last-main / HexSync menu (748x576 shell, 158 px sidebar, 56 px toolbar, 281/277 px cards at x=167/458, 37 px rows, SSTMedium/SSTBold + FontAwesome + SpaceGrotesk fonts, blue accent #4B7EFF, 29x18 animated toggles, 80 px sliders with value pill, dropdown popups with check marks, RGB color picker popup, per-feature gear settings popups, page fade/rise transition, soft-blurred game backdrop, account popover with Menu/ESP scale, theme style, Auto Save, About / Chat; HUD watermark / hotkeys / indicators overlays stay on screen with the menu closed)
 - Sidebar groups: AIMBOT (Combat, Movement), PLAYER (Player), VISUALS (Players, World), COMMON (Inventory, Configs, Hotkeys, Server, Diagnostics)
 - Gear buttons: cog on feature rows opens that feature's settings (aim part, wall check, cone, smooth, aim key, fire range, magic damage/force/cooldown, chams style/alpha/thickness/glow, ESP extras, fly power, speed/jump/bunnyhop, player protections, invisibility extras, item id/slot)
 - UI prefs in `%TEMP%\goremod_ui.cfg` (theme, menu/overlay scale, animation speed, overlay options, window position); named configs in `%TEMP%\goremod_cfg`
 
-- Aim: real internal silent aim (hitscan hook, camera never moves), auto-fire, FOV / smooth / hit part / visibility check, rvanka
+- Aim: real internal silent aim (shot-spawn detours on `elx::bwsc` / `elx::bwsd`: the spawned projectile is redirected to the target, camera / look quaternions never move), auto-fire, FOV / smooth / hit part / visibility check, rvanka
 - Hotkeys: bind any toggle/value to a key (Hotkeys tab), keybind list HUD overlay, binds saved in goremod.cfg
 - Menu pages: Combat (aim, auto-fire, rvanka, magic bullet), Movement (fly, noclip, speed), Player (god mode, anti-hit, invisibility, live state), Players (ESP, chams, colors), World (HUD overlays, watermark items, menu actions), Inventory (give weapon, ammo), Configs, Hotkeys, Server, Diagnostics; toolbar Save + config pill (Presets popup) + Global/Current scope + Search popup
 - Movement: fly, noclip (passes walls, collides with players), speed / jump / gravity
@@ -60,4 +61,5 @@ On start the loader requests `releases/latest`:
 - Items: held weapon info, item catalog / give
 - Server info: session, endpoint, map, players, ping, network scan
 - Diagnostics, config save, menu scale / themes
+- Stability: memory scanner reads go through `ReadProcessMemory` and the region map is refreshed before each player scan, fixing a crash (`c0000005` in `bulk_read`) when a previously scanned memory region was freed by the game
 
