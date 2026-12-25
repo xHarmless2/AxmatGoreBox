@@ -32,8 +32,12 @@ On start the loader requests `releases/latest`:
 | v5.5 | `axmod.dll` |
 | v5.6 | `axmod.dll` |
 | v5.6.1 | `axmod.dll` |
+| v5.7 | `axmod.dll` |
 
-## Features (v5.6.1)
+## Features (v5.7)
+
+- Menu: real NeverloseMenuDX11-Audit8 GUI port compiled into the module (original palettes, fonts, layout, widgets, gear popups, Settings / Search / Chat popups, soft-blurred game backdrop, HUD watermark / hotkeys / indicators overlays that stay on screen with the menu closed)
+- UI prefs in `%TEMP%\goremod_ui.cfg` (theme, menu/overlay scale, animation speed, overlay options, window position); named configs in `%TEMP%\goremod_cfg`
 
 - Aim: real internal silent aim (hitscan hook, camera never moves), auto-fire, FOV / smooth / hit part / visibility check, rvanka
 - Hotkeys: bind any toggle/value to a key (Hotkeys tab), keybind list HUD overlay, binds saved in goremod.cfg
