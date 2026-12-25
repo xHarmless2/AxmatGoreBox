@@ -29,6 +29,7 @@ On start the loader requests `releases/latest`:
 | v5.4 | `axmod.dll` |
 | v5.4.1 | `axmod.dll` |
 | v5.4.2 | `axmod.dll` |
+| v5.5 | `axmod.dll` |
 
 ## Features (v5.4)
 
