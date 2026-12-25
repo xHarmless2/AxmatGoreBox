@@ -1,4 +1,4 @@
-# AXMATcheat for GoreBox (GB27)
+﻿# AXMATcheat for GoreBox (GB27)
 
 Internal mod + loader for GoreBox (Steam, GB27, Unity).
 
@@ -33,15 +33,16 @@ On start the loader requests `releases/latest`:
 | v5.6 | `axmod.dll` |
 | v5.6.1 | `axmod.dll` |
 | v5.7 | `axmod.dll` |
+| v5.8 | `axmod.dll` |
 
-## Features (v5.7)
+## Features (v5.8)
 
-- Menu: real NeverloseMenuDX11-Audit8 GUI port compiled into the module (original palettes, fonts, layout, widgets, gear popups, Settings / Search / Chat popups, soft-blurred game backdrop, HUD watermark / hotkeys / indicators overlays that stay on screen with the menu closed)
+- Menu: AXMAT-branded port of the neverlose-last-main / HexSync menu (748x576 shell, 158 px sidebar, 56 px toolbar, 281/277 px cards at x=167/458, 37 px rows, SSTMedium/SSTBold + FontAwesome + SpaceGrotesk fonts, blue accent #4B7EFF, 29x18 animated toggles, 80 px sliders with value pill, dropdown popups with check marks, RGB color picker popup, page fade/rise transition, soft-blurred game backdrop, account popover with Menu/ESP scale, theme style, Auto Save, About / Chat; HUD watermark / hotkeys / indicators overlays stay on screen with the menu closed)
 - UI prefs in `%TEMP%\goremod_ui.cfg` (theme, menu/overlay scale, animation speed, overlay options, window position); named configs in `%TEMP%\goremod_cfg`
 
 - Aim: real internal silent aim (hitscan hook, camera never moves), auto-fire, FOV / smooth / hit part / visibility check, rvanka
 - Hotkeys: bind any toggle/value to a key (Hotkeys tab), keybind list HUD overlay, binds saved in goremod.cfg
-- Menu: Neverlose token theme (default 4th palette), 748x576 layout, HUD chips/watermark in module fonts
+- Menu pages: Rage (Combat), Legit (Movement), Visuals -> Players / World (Player + ESP + Chams + Colors), Inventory (Items), Miscellaneous (Main + overlay options + watermark items), Configs, Hotkeys, Server, Diagnostics; toolbar Save + config pill (Presets popup) + Global/Current scope + Search popup
 - Movement: fly, noclip (passes walls, collides with players), speed / jump / gravity
 - Player: god mode + HP lock, **Anti-hit** (vitals restored every 2 ms without god flags), **Anti-ragdoll** (consciousness/dizziness + GDPR instant get-up delays), anti-push, infinite stamina / condition, waypoint + teleport
 - **Invisibility (network)**: hides your body locally AND sends a hidden (0.001) scale through the game's own NetworkTransform sync, so other players cannot see you; toggling off sends the real scale back
