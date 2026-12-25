@@ -1,4 +1,4 @@
-﻿# AXMATcheat for GoreBox (GB27)
+# AXMATcheat for GoreBox (GB27)
 
 Internal mod + loader for GoreBox (Steam, GB27, Unity).
 
@@ -30,10 +30,13 @@ On start the loader requests `releases/latest`:
 | v5.4.1 | `axmod.dll` |
 | v5.4.2 | `axmod.dll` |
 | v5.5 | `axmod.dll` |
+| v5.6 | `axmod.dll` |
 
-## Features (v5.4)
+## Features (v5.6)
 
-- Aim: silent aim, auto-fire, FOV / smooth / hit part / visibility check, rvanka
+- Aim: real internal silent aim (hitscan hook, camera never moves), auto-fire, FOV / smooth / hit part / visibility check, rvanka
+- Hotkeys: bind any toggle/value to a key (Hotkeys tab), keybind list HUD overlay, binds saved in goremod.cfg
+- Menu: Neverlose token theme (default 4th palette), 748x576 layout, HUD chips/watermark in module fonts
 - Movement: fly, noclip (passes walls, collides with players), speed / jump / gravity
 - Player: god mode + HP lock, **Anti-hit** (vitals restored every 2 ms without god flags), **Anti-ragdoll** (consciousness/dizziness + GDPR instant get-up delays), anti-push, infinite stamina / condition, waypoint + teleport
 - **Invisibility (network)**: hides your body locally AND sends a hidden (0.001) scale through the game's own NetworkTransform sync, so other players cannot see you; toggling off sends the real scale back
