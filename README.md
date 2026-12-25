@@ -37,8 +37,9 @@ On start the loader requests `releases/latest`:
 | v5.9 | `axmod.dll` |
 | v5.10 | `axmod.dll` |
 | v5.10.1 | `axmod.dll` |
+| v5.11 | `axmod.dll` |
 
-## Features (v5.10.1)
+## Features (v5.11)
 
 - Menu: AXMAT-branded port of the neverlose-last-main / HexSync menu (748x576 shell, 158 px sidebar, 56 px toolbar, 281/277 px cards at x=167/458, 37 px rows, SSTMedium/SSTBold + FontAwesome + SpaceGrotesk fonts, blue accent #4B7EFF, 29x18 animated toggles, 80 px sliders with value pill, dropdown popups with check marks, RGB color picker popup, per-feature gear settings popups, page fade/rise transition, soft-blurred game backdrop, account popover with Menu/ESP scale, theme style, Auto Save, About / Chat; HUD watermark / hotkeys / indicators overlays stay on screen with the menu closed)
 - Sidebar groups: AIMBOT (Combat, Movement), PLAYER (Player), VISUALS (Players, World), COMMON (Inventory, Configs, Hotkeys, Server, Diagnostics)
