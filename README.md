@@ -46,17 +46,19 @@ On start the loader requests `releases/latest`:
 | v5.17 | `axmod.dll`, `AXMATLoader.exe` |
 | v5.18 | `axmod.dll`, `AXMATLoader.exe` |
 | v5.19 | `axmod.dll`, `AXMATLoader.exe` |
+| v5.20 | `axmod.dll`, `AXMATLoader.exe` |
 
-## Features (v5.19)
+## Features (v5.20)
 
 - Menu: AXMAT-branded port of the neverlose-last-main / HexSync menu (748x576 shell, 158 px sidebar, 56 px toolbar, 281/277 px cards at x=167/458, 37 px rows, SSTMedium/SSTBold + FontAwesome + SpaceGrotesk fonts, blue accent #4B7EFF, 29x18 animated toggles, 80 px sliders with value pill, dropdown popups with check marks, RGB color picker popup, per-feature gear settings popups, page fade/rise transition, soft-blurred game backdrop, account popover with Menu/ESP scale, theme style, Auto Save, About / Chat; HUD watermark / hotkeys / indicators overlays stay on screen with the menu closed)
 - Sidebar groups: AIMBOT (Combat, Movement), PLAYER (Player), VISUALS (Players, World), COMMON (Inventory, Configs, Hotkeys, Server, Diagnostics)
-- Gear buttons: cog on feature rows opens that feature's settings (aim part, wall check, cone, smooth, aim key, fire range, magic damage/force/cooldown, chams style/alpha/thickness/glow, ESP extras, fly power, speed/jump/bunnyhop, player protections, invisibility extras, item id/slot)
+- Gear buttons: cog on feature rows opens that feature's settings (aim part, wall check, cone, smooth, aim key, fire range, magic damage/force/cooldown, ESP extras, fly power, speed/jump/bunnyhop, player protections, invisibility extras, item id/slot)
 - UI prefs in `%TEMP%\goremod_ui.cfg` (theme, menu/overlay scale, animation speed, overlay options, window position); named configs in `%TEMP%\goremod_cfg`
 
 - Aim: real internal silent aim (shot-spawn detours on `elx::bwsc` / `elx::bwsd`: the spawned projectile is redirected to the target, camera / look quaternions never move), auto-fire, FOV / smooth / hit part / visibility check, rvanka
+- **No Spread** (v5.20, Combat -> RAGE, default ON): local shots follow the camera crosshair exactly; the shot detours replace the fire direction (and all pellets in a volley) with the live camera forward. Remote/AI shots are not touched; silent aim still wins when it has a target
 - Hotkeys: bind any toggle/value to a key (Hotkeys tab), keybind list HUD overlay, binds saved in goremod.cfg
-- Menu pages: Combat (aim, auto-fire, rvanka, magic bullet), Movement (fly, noclip, speed), Player (god mode, anti-hit, invisibility, live state), Players (ESP, chams, colors), World (HUD overlays, watermark items, menu actions), Inventory (give weapon, ammo), Configs, Hotkeys, Server, Diagnostics; toolbar Save + config pill (Presets popup) + Global/Current scope + Search popup
+- Menu pages: Combat (aim, auto-fire, no spread, rvanka, magic bullet), Movement (fly, noclip, speed), Player (god mode, anti-hit, invisibility, live state), Players (ESP, chams, colors), World (HUD overlays, watermark items, menu actions), Inventory (give weapon, ammo), Configs, Hotkeys, Server, Diagnostics; toolbar Save + config pill (Presets popup) + Global/Current scope + Search popup
 - Movement: fly, noclip (passes walls, collides with players), speed / jump / gravity
 - Player: god mode + HP lock, **Anti-hit** (vitals restored every 2 ms without god flags), **Anti-ragdoll** (consciousness/dizziness + GDPR instant get-up delays), anti-push, infinite stamina / condition, waypoint + teleport
 - **Invisibility (network)**: hides your body locally AND sends a hidden (0.001) scale through the game's own NetworkTransform sync, so other players cannot see you; toggling off sends the real scale back
@@ -64,7 +66,7 @@ On start the loader requests `releases/latest`:
 - God mode / Anti-hit now also block the network vitals sync receiver and the death latch (hooks on `bzca` / `cdxz` / `cdur` / `cgiy`) so hits no longer kill you
 - Bunnyhop, model scale
 - ESP: players / AI / ragdoll, names, roles, skeleton, boxes, HP bars, distance, tracers, FOV circle, font size
-- Chams: flat solid whole-body silhouette (head to feet) through walls; ESP skeleton/joints are hidden while chams are on; Solid / Glow / Flow / Wireframe / Bloom, per-category RGB, alpha, thickness, glow
+- Chams: body-only silhouette (torso, limbs, head from the live bones) through walls with a solid body highlight and a thin bright outline; fixed look with nothing to configure (no style/alpha/thickness/glow controls), outline stays thin at distance (0.6..1.6 px adaptive, no wide blobs), per-category RGB colors (Enemy / AI / Dead); ESP box/skeleton are hidden while chams are on
 - Items: held weapon info, item catalog / give
 - Server info: session, endpoint, map, players, ping, network scan
 - Diagnostics, config save, menu scale / themes
@@ -76,4 +78,5 @@ On start the loader requests `releases/latest`:
 - v5.17: faster resolver (one full multi-threaded image-name scan verified by struct refs + class scan reads only the il2cpp metadata region first, full sweep only as fallback); the loader attach path (game started by you / Steam) also waits for the main menu (~27 s after process start) before injecting, like the launch path
 - v5.18: loader adopts a GoreBox you started yourself if its own launched instance is closed by Steam while loading (was: "game exited during load"); both paths wait for the main menu (~27 s) before injecting
 - v5.19: the adoption check now polls up to 15 s for the replacement GoreBox process (it usually appears 0.2-1 s after Steam closes the loader's instance, which the one-shot check missed); if you start GoreBox from Steam while the loader's instance is loading, the loader picks up your instance, waits for its menu and injects; clearer "closed while loading" vs "crashed while loading (exit code)" messages
+- v5.20: **No Spread** (local shots forced along the camera crosshair in the `bwsc`/`bwsd` shot detours, default on) and reworked **chams**: fixed body-only highlight + thin outline, distance-adaptive outline width (0.6..1.6 px) and smaller min capsule radius so far bodies are no longer wide blobs; removed the obsolete chams style/alpha/thickness/glow options and hotkey binds
 
