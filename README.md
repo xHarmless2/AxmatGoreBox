@@ -48,8 +48,9 @@ On start the loader requests `releases/latest`:
 | v5.19 | `axmod.dll`, `AXMATLoader.exe` |
 | v5.20 | `axmod.dll`, `AXMATLoader.exe` |
 | v5.21 | `axmod.dll`, `AXMATLoader.exe` |
+| v5.22 | `axmod.dll`, `AXMATLoader.exe` |
 
-## Features (v5.21)
+## Features (v5.22)
 
 - Menu: AXMAT-branded port of the neverlose-last-main / HexSync menu (748x576 shell, 158 px sidebar, 56 px toolbar, 281/277 px cards at x=167/458, 37 px rows, SSTMedium/SSTBold + FontAwesome + SpaceGrotesk fonts, blue accent #4B7EFF, 29x18 animated toggles, 80 px sliders with value pill, dropdown popups with check marks, RGB color picker popup, per-feature gear settings popups, page fade/rise transition, soft-blurred game backdrop, account popover with Menu/ESP scale, theme style, Auto Save, About / Chat; HUD watermark / hotkeys / indicators overlays stay on screen with the menu closed)
 - Sidebar groups: AIMBOT (Combat, Movement), PLAYER (Player), VISUALS (Players, World), COMMON (Inventory, Configs, Hotkeys, Server, Diagnostics)
@@ -81,4 +82,5 @@ On start the loader requests `releases/latest`:
 - v5.19: the adoption check now polls up to 15 s for the replacement GoreBox process (it usually appears 0.2-1 s after Steam closes the loader's instance, which the one-shot check missed); if you start GoreBox from Steam while the loader's instance is loading, the loader picks up your instance, waits for its menu and injects; clearer "closed while loading" vs "crashed while loading (exit code)" messages
 - v5.20: **No Spread** (local shots forced along the camera crosshair in the `bwsc`/`bwsd` shot detours, default on) and reworked **chams**: fixed body-only highlight + thin outline, distance-adaptive outline width (0.6..1.6 px) and smaller min capsule radius so far bodies are no longer wide blobs; removed the obsolete chams style/alpha/thickness/glow options and hotkey binds
 - v5.21: loader now starts GoreBox through the Steam client (`steam.exe -applaunch <appid>`, appid read from the Steam library's `appmanifest_*.acf`, fallback `2027330`) instead of launching `GoreBox.exe` directly - no stray non-Steam instance that the game closes/relaunches ~25 s later, and the launch works on PCs where that second launch never happened (direct CreateProcess + adoption of a replacement instance stay as fallback); module log writes are now serialized (v5.20 could lose the `bwsd`/`installed` hook lines when two threads logged at once); `net:` log line shows `hooks=N/8 bwsd=0/1`
+- v5.22: fixed the v5.21 Steam launcher lookup - the install folder name was taken from the exe name (`GoreBox.exe`) instead of its parent folder (`GoreBox`), so the `appmanifest_*.acf` lookup never matched and the loader silently fell back to the direct launch; the appid is now read from the manifest and the game is started through `steam.exe -applaunch 2027330`
 
