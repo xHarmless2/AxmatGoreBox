@@ -43,8 +43,9 @@ On start the loader requests `releases/latest`:
 | v5.14 | `axmod.dll`, `AXMATLoader.exe` |
 | v5.15 | `axmod.dll`, `AXMATLoader.exe` |
 | v5.16 | `axmod.dll`, `AXMATLoader.exe` |
+| v5.17 | `axmod.dll`, `AXMATLoader.exe` |
 
-## Features (v5.16)
+## Features (v5.17)
 
 - Menu: AXMAT-branded port of the neverlose-last-main / HexSync menu (748x576 shell, 158 px sidebar, 56 px toolbar, 281/277 px cards at x=167/458, 37 px rows, SSTMedium/SSTBold + FontAwesome + SpaceGrotesk fonts, blue accent #4B7EFF, 29x18 animated toggles, 80 px sliders with value pill, dropdown popups with check marks, RGB color picker popup, per-feature gear settings popups, page fade/rise transition, soft-blurred game backdrop, account popover with Menu/ESP scale, theme style, Auto Save, About / Chat; HUD watermark / hotkeys / indicators overlays stay on screen with the menu closed)
 - Sidebar groups: AIMBOT (Combat, Movement), PLAYER (Player), VISUALS (Players, World), COMMON (Inventory, Configs, Hotkeys, Server, Diagnostics)
@@ -70,4 +71,5 @@ On start the loader requests `releases/latest`:
 - v5.14: 250 fps menu rasterizer fast paths (opaque blurred backdrop and flat solid fills write bytes directly instead of the float lerp/blend loop, up to 12 band workers); loader rebuilt with the v5.14 DLL embedded as offline fallback
 - v5.15: loader injects only after the game main menu has loaded (~27 s after GoreBox.exe starts, progress + `%TEMP%\axloader.log`), so nothing is injected while the engine is still loading; startup scans use an SEH-guarded direct copy (full memory bandwidth, falls back to ReadProcessMemory on a fault) and scan mapped module regions first; uniform-colour menu triangles skip per-pixel colour interpolation and the perf log reports the slowest band (`bmax=..@band`)
 - v5.16: fixed the attach-time resolver regression (module-only image scan could return false `GB27.Runtime.dll` hits and the resolver looped on `GB27.Runtime image not found`; image struct refs are now verified and the full scan is the fallback); ESP/chams run without the 6 ms frame cap while on, the live snapshot is rebuilt every rendered frame (8 ms throttle removed), and the "no snapshot yet" poll dropped to 1 ms so ESP shows up immediately
+- v5.17: faster resolver (one full multi-threaded image-name scan verified by struct refs + class scan reads only the il2cpp metadata region first, full sweep only as fallback); the loader attach path (game started by you / Steam) also waits for the main menu (~27 s after process start) before injecting, like the launch path
 
