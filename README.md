@@ -54,8 +54,9 @@ On start the loader requests `releases/latest`:
 | v5.25 | `axmod.dll`, `AXMATLoader.exe` |
 | v5.26 | `axmod.dll`, `AXMATLoader.exe` |
 | v5.27 | `axmod.dll`, `AXMATLoader.exe` |
+| v5.28 | `axmod.dll`, `AXMATLoader.exe` |
 
-## Features (v5.27)
+## Features (v5.28)
 
 - Menu: AXMAT-branded port of the neverlose-last-main / HexSync menu (748x576 shell, 158 px sidebar, 56 px toolbar, 281/277 px cards at x=167/458, 37 px rows, SSTMedium/SSTBold + FontAwesome + SpaceGrotesk fonts, blue accent #4B7EFF, 29x18 animated toggles, 80 px sliders with value pill, dropdown popups with check marks, RGB color picker popup, per-feature gear settings popups, page fade/rise transition, soft-blurred game backdrop, account popover with Menu/ESP scale, theme style, Auto Save, About / Chat; HUD watermark / hotkeys / indicators overlays stay on screen with the menu closed)
 - Sidebar groups: AIMBOT (Combat, Movement), PLAYER (Player), VISUALS (Players, World), COMMON (Inventory, Configs, Hotkeys, Server, Diagnostics)
@@ -91,6 +92,7 @@ On start the loader requests `releases/latest`:
 - v5.21: loader now starts GoreBox through the Steam client (`steam.exe -applaunch <appid>`, appid read from the Steam library's `appmanifest_*.acf`, fallback `2027330`) instead of launching `GoreBox.exe` directly - no stray non-Steam instance that the game closes/relaunches ~25 s later, and the launch works on PCs where that second launch never happened (direct CreateProcess + adoption of a replacement instance stay as fallback); module log writes are now serialized (v5.20 could lose the `bwsd`/`installed` hook lines when two threads logged at once); `net:` log line shows `hooks=N/8 bwsd=0/1`
 - v5.22: fixed the v5.21 Steam launcher lookup - the install folder name was taken from the exe name (`GoreBox.exe`) instead of its parent folder (`GoreBox`), so the `appmanifest_*.acf` lookup never matched and the loader silently fell back to the direct launch; the appid is now read from the manifest and the game is started through `steam.exe -applaunch 2027330`
 - v5.23: internal D3D12 ESP/chams (Present/Present1/ExecuteCommandLists hooks, overlay drawn into the game's swapchain backbuffer on the game's own command queue, layered window hidden in internal mode, layered fallback on failure) and chams rebuilt as a real body-shaped procedural 3D humanoid mesh from the live bones, depth-buffered and shaded instead of capsule limbs
+- v5.28: fixed real-mesh managed array copy (element count vs bytes) so the real character mesh loads and skins per frame
 - v5.27: real-model chams diagnostics (failure reason + array lengths logged) and per-bone TransformData hierarchy arrays with a 2048-entry animation window cache
 - v5.26: fixed the cheat menu key not opening in the game's main menu/lobby (v5.25 gated it on the cursor-hidden gameplay check); menu/panic keys now work whenever the game window is foreground, feature binds stay gameplay-only (cursor captured/hidden)
 - v5.25: real game-model chams (actual `SkinnedMeshRenderer` mesh skinned per frame from live bones, procedural body only as fallback); render-thread-private live snapshot for ESP/chams on the exact rendered frame (no jitter/lag/skipped frames); binds, menu/panic keys, aim key and key-driven features only fire in actual gameplay (game window foreground, cursor captured/hidden - dead in chat, menus and other applications); hidden always-on third-person unlock (`PlayerRegistry._allowThirdPerson`)
