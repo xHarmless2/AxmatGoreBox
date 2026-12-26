@@ -49,8 +49,9 @@ On start the loader requests `releases/latest`:
 | v5.20 | `axmod.dll`, `AXMATLoader.exe` |
 | v5.21 | `axmod.dll`, `AXMATLoader.exe` |
 | v5.22 | `axmod.dll`, `AXMATLoader.exe` |
+| v5.23 | `axmod.dll`, `AXMATLoader.exe` |
 
-## Features (v5.22)
+## Features (v5.23)
 
 - Menu: AXMAT-branded port of the neverlose-last-main / HexSync menu (748x576 shell, 158 px sidebar, 56 px toolbar, 281/277 px cards at x=167/458, 37 px rows, SSTMedium/SSTBold + FontAwesome + SpaceGrotesk fonts, blue accent #4B7EFF, 29x18 animated toggles, 80 px sliders with value pill, dropdown popups with check marks, RGB color picker popup, per-feature gear settings popups, page fade/rise transition, soft-blurred game backdrop, account popover with Menu/ESP scale, theme style, Auto Save, About / Chat; HUD watermark / hotkeys / indicators overlays stay on screen with the menu closed)
 - Sidebar groups: AIMBOT (Combat, Movement), PLAYER (Player), VISUALS (Players, World), COMMON (Inventory, Configs, Hotkeys, Server, Diagnostics)
@@ -68,7 +69,8 @@ On start the loader requests `releases/latest`:
 - God mode / Anti-hit now also block the network vitals sync receiver and the death latch (hooks on `bzca` / `cdxz` / `cdur` / `cgiy`) so hits no longer kill you
 - Bunnyhop, model scale
 - ESP: players / AI / ragdoll, names, roles, skeleton, boxes, HP bars, distance, tracers, FOV circle, font size
-- Chams: body-only silhouette (torso, limbs, head from the live bones) through walls with a solid body highlight and a thin bright outline; fixed look with nothing to configure (no style/alpha/thickness/glow controls), outline stays thin at distance (0.6..1.6 px adaptive, no wide blobs), per-category RGB colors (Enemy / AI / Dead); ESP box/skeleton are hidden while chams are on
+- **Internal D3D12 rendering** (v5.23): ESP/chams are drawn straight into the game's D3D12 swapchain backbuffer before `Present` (inline hooks on `Present`/`Present1` and `ExecuteCommandLists`, overlay submitted on the game's own queue with a fullscreen shader). The layered window is hidden while internal ESP is active and stays for the menu/HUD; any hook failure logs `internal: ...` and keeps the layered fallback
+- Chams (v5.23): real body shape - a procedural 3D humanoid mesh (torso, neck, head, arms with hands, legs with feet) built from the live bone positions and depth-buffered/rasterised per pixel (self-occluding, 2x supersampled) through walls, with a shaded solid body highlight and a thin bright outline; outline 0.6..1.6 px adaptive, per-category RGB colors (Enemy / AI / Dead); ESP box/skeleton are hidden while chams are on
 - Items: held weapon info, item catalog / give
 - Server info: session, endpoint, map, players, ping, network scan
 - Diagnostics, config save, menu scale / themes
@@ -83,4 +85,5 @@ On start the loader requests `releases/latest`:
 - v5.20: **No Spread** (local shots forced along the camera crosshair in the `bwsc`/`bwsd` shot detours, default on) and reworked **chams**: fixed body-only highlight + thin outline, distance-adaptive outline width (0.6..1.6 px) and smaller min capsule radius so far bodies are no longer wide blobs; removed the obsolete chams style/alpha/thickness/glow options and hotkey binds
 - v5.21: loader now starts GoreBox through the Steam client (`steam.exe -applaunch <appid>`, appid read from the Steam library's `appmanifest_*.acf`, fallback `2027330`) instead of launching `GoreBox.exe` directly - no stray non-Steam instance that the game closes/relaunches ~25 s later, and the launch works on PCs where that second launch never happened (direct CreateProcess + adoption of a replacement instance stay as fallback); module log writes are now serialized (v5.20 could lose the `bwsd`/`installed` hook lines when two threads logged at once); `net:` log line shows `hooks=N/8 bwsd=0/1`
 - v5.22: fixed the v5.21 Steam launcher lookup - the install folder name was taken from the exe name (`GoreBox.exe`) instead of its parent folder (`GoreBox`), so the `appmanifest_*.acf` lookup never matched and the loader silently fell back to the direct launch; the appid is now read from the manifest and the game is started through `steam.exe -applaunch 2027330`
+- v5.23: internal D3D12 ESP/chams (Present/Present1/ExecuteCommandLists hooks, overlay drawn into the game's swapchain backbuffer on the game's own command queue, layered window hidden in internal mode, layered fallback on failure) and chams rebuilt as a real body-shaped procedural 3D humanoid mesh from the live bones, depth-buffered and shaded instead of capsule limbs
 
